@@ -5,6 +5,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullFormatter
 
 
 def plot_profiles():
@@ -47,6 +48,7 @@ def plot_convergence():
     ax.set(xlabel="Шаг сетки h", ylabel="Максимальная погрешность")
     if len(h) <= 7:
         ax.set_xticks(h, [f"{step:.3g}" for step in h])
+    ax.xaxis.set_minor_formatter(NullFormatter())
     ax.grid(which="major", alpha=0.3)
     ax.legend(loc="upper left")
     fig.savefig("figures/convergence.png", dpi=210)
